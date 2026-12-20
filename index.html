@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AttendEase | Student Attendance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="logo" href="#"><span>✓</span> AttendEase</a>
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav-link active" href="#dashboard">▦ <span>Dashboard</span></a>
+    <a class="nav-link" href="#students">♙ <span>Students</span></a>
+    <a class="nav-link" href="#attendance">◷ <span>Mark Attendance</span></a>
+    <div class="sidebar-bottom"><span class="online-dot"></span> Local demo mode</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="small-label">STUDENT MANAGEMENT</p><h1>Attendance Dashboard</h1></div>
+      <div class="today-pill" id="todayLabel"></div>
+    </header>
+
+    <section id="dashboard">
+      <div class="welcome">
+        <div><p class="small-label light">WELCOME BACK</p><h2>Track attendance<br>the simple way.</h2><p>Manage your class records in one place.</p></div>
+        <div class="welcome-mark">✓</div>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon purple">♙</span><div><p>Total Students</p><strong id="totalStudents">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Present Today</p><strong id="presentToday">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">−</span><div><p>Absent Today</p><strong id="absentToday">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon blue">%</span><div><p>Today's Attendance</p><strong id="attendanceRate">0%</strong></div></article>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <section class="card" id="attendance">
+        <div class="section-heading"><div><p class="small-label">DAILY RECORD</p><h2>Mark Attendance</h2></div><input type="date" id="attendanceDate" aria-label="Attendance date"></div>
+        <p class="helper">Choose Present or Absent for each student, then save the day's record.</p>
+        <div class="attendance-toolbar"><input id="attendanceSearch" type="search" placeholder="Search student..."><span id="markedCount">0 marked</span></div>
+        <div id="attendanceRows" class="student-rows"></div>
+        <button class="primary-btn" id="saveAttendance">Save attendance</button>
+        <p id="attendanceMessage" class="message" role="status"></p>
+      </section>
+
+      <section class="card" id="students">
+        <div class="section-heading"><div><p class="small-label">CLASS DIRECTORY</p><h2>Students</h2></div><span class="count-chip" id="studentCountChip">0 students</span></div>
+        <form id="studentForm" class="add-form">
+          <input id="studentName" placeholder="Student name" maxlength="60" required>
+          <input id="studentRoll" placeholder="Roll number" maxlength="20" required>
+          <button type="submit" aria-label="Add student">＋ Add</button>
+        </form>
+        <div class="student-list-heading"><span>STUDENT DETAILS</span><span>ACTION</span></div>
+        <div id="studentList" class="student-list"></div>
+      </section>
+    </section>
+
+    <section class="card history-card">
+      <div class="section-heading"><div><p class="small-label">OVERVIEW</p><h2>Recent attendance records</h2></div><button id="exportCsv" class="secondary-btn">↓ Export CSV</button></div>
+      <div class="table-wrap"><table><thead><tr><th>DATE</th><th>STUDENT</th><th>ROLL NO.</th><th>STATUS</th></tr></thead><tbody id="historyBody"></tbody></table></div>
+      <p class="empty-note" id="historyEmpty">No attendance records saved yet.</p>
+    </section>
+    <footer>AttendEase · Student Attendance Management System <span>Made for learning</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
